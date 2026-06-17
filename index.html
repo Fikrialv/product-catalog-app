@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Catalog App</title>
+  <meta name="description" content="Mini project katalog produk statis dengan fitur filter, pencarian, dan detail produk." />
+  <meta name="robots" content="index, follow" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests" />
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=()" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="Product Catalog App"><img src="assets/logo.svg" alt="Catalogly" /></a>
+    <nav id="navLinks" class="nav-links">
+      <a href="#catalog">Catalog</a>
+      <a href="#features">Features</a>
+      <a href="#insight">Insight</a>
+      <a class="nav-cta" href="#catalog">Explore</a>
+    </nav>
+    <button id="menuBtn" class="menu-btn" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+  </header>
+
+  <main id="top">
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">PROJECT 07 / PRODUCT UI</span>
+          <h1>Product Catalog App dengan filter cepat dan tampilan premium.</h1>
+          <p>Aplikasi katalog produk statis untuk menampilkan daftar item, harga, kategori, rating, dan stok. Cocok sebagai portfolio UI untuk toko online, katalog UMKM, atau dashboard produk ringan.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#catalog">Lihat Catalog</a>
+            <a class="btn ghost" href="#features">Fitur</a>
+          </div>
+        </div>
+        <div class="hero-card reveal">
+          <div class="phone-shell">
+            <div class="phone-top"><span></span><strong>Catalogly</strong><small>Live Stock</small></div>
+            <div class="phone-product main"><span class="badge">Best Seller</span><h3>Aero Desk Lamp</h3><p>Minimalist lamp for modern workspace.</p><strong>Rp 389.000</strong></div>
+            <div class="mini-row"><div></div><div></div><div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section stats" id="insight">
+      <div class="container stats-grid reveal">
+        <article><strong id="totalProducts">0</strong><span>Total Products</span></article>
+        <article><strong id="avgRating">0.0</strong><span>Average Rating</span></article>
+        <article><strong id="stockCount">0</strong><span>Ready Stock</span></article>
+        <article><strong id="categoryCount">0</strong><span>Categories</span></article>
+      </div>
+    </section>
+
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Catalog</span><h2>Browse produk berdasarkan kategori.</h2></div>
+          <p>Gunakan pencarian dan filter untuk menemukan produk. Semua data berjalan lokal di browser.</p>
+        </div>
+
+        <div class="toolbar reveal">
+          <label class="search-box" for="searchInput"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari produk..." autocomplete="off" /></label>
+          <div class="filters" id="filters"></div>
+        </div>
+
+        <div id="productGrid" class="product-grid reveal"></div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Features</span><h2>Fitur katalog yang siap dipamerkan.</h2></div>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card reveal"><span>01</span><h3>Search Product</h3><p>Pencarian produk berdasarkan nama dan deskripsi.</p></article>
+          <article class="feature-card reveal"><span>02</span><h3>Category Filter</h3><p>Filter kategori untuk memudahkan user melihat produk relevan.</p></article>
+          <article class="feature-card reveal"><span>03</span><h3>Stock Badge</h3><p>Status stok ditampilkan jelas agar katalog terasa real.</p></article>
+          <article class="feature-card reveal"><span>04</span><h3>Responsive UI</h3><p>Tampilan rapi untuk desktop, tablet, dan mobile.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="productModal" class="modal">
+    <div class="modal-card">
+      <button id="closeModal" class="modal-close" aria-label="Tutup detail">×</button>
+      <div id="modalIcon" class="modal-icon"></div>
+      <span id="modalCategory" class="product-category"></span>
+      <h2 id="modalName"></h2>
+      <p id="modalDesc"></p>
+      <div class="modal-meta"><strong id="modalPrice"></strong><span id="modalRating"></span><span id="modalStock"></span></div>
+    </div>
+  </dialog>
+
+  <footer class="footer">
+    <div class="container footer-inner"><p>© 2026 Product Catalog App. Static project for GitHub Pages.</p><a href="#top">Back to top ↑</a></div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
